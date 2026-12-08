@@ -20,7 +20,7 @@ services:
         - NEXT_PUBLIC_VIDEO_EXPORT_CTA_DESTINATION=${NEXT_PUBLIC_VIDEO_EXPORT_CTA_DESTINATION:-}
         - NEXT_PUBLIC_ENABLE_PPTX_IMPORT=${NEXT_PUBLIC_ENABLE_PPTX_IMPORT:-}
     ports:
-      - '3018:3000'
+      - '3018:3001'
     env_file:
       - .env.local
     environment:
@@ -29,6 +29,7 @@ services:
       # operator changes PERSISTENCE_POSTGRES_PASSWORD. Set DATABASE_URL
       # explicitly for external PostgreSQL or passwords requiring URL encoding.
       - DATABASE_URL=${DATABASE_URL:-postgres://openmaic:${PERSISTENCE_POSTGRES_PASSWORD:-openmaic-dev}@postgres:5432/openmaic}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://192.168.50.195:11434/v1}
       # The render service is part of the default stack. The capability check
       # probes /health before advertising MP4 rendering.
       - RENDER_SERVICE_URL=http://render-service:9000
